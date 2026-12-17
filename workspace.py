@@ -40,7 +40,8 @@ def chart(fig):
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         height=280,
-        margin=dict(t=10, b=10),
+        margin=dict(t=10, b=10, l=6, r=6),
+        legend=dict(orientation="h", y=-0.22, x=0.5, xanchor="center", title_text=""),
     )
     st.plotly_chart(fig, theme=None)
 

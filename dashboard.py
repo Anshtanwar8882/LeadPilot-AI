@@ -147,7 +147,7 @@ if page == pages[0]:
     activity = workspace.render(leads, flat, count, table, pages)
     with activity:
         if leads:
-            a, b = st.columns([2, 1])
+            a, b = st.columns([1.25, 1])
             with a.container(border=True):
                 st.subheader("Inbound activity")
                 fig = px.bar(
@@ -337,7 +337,7 @@ elif page == pages[6]:
         ("Decisions", sum(x["stage"] == "decision" for x in events)),
         ("Model attempts", sum(x["stage"] == "model" for x in events)),
     )
-    a, b = st.columns([2, 1])
+    a, b = st.columns([1.25, 1])
     q = a.text_input(
         "Search events",
         placeholder="Lead ID, event or detail",
