@@ -1,0 +1,11 @@
+- [x] Inspect workspace and choose Python 3.11
+- [ ] CRM and ingestion
+- [ ] Extraction and clarification
+- [ ] Routing and states
+- [ ] Reliability
+- [ ] Dashboard
+- [ ] Freeze evaluation
+- [ ] Tests
+- [ ] Prompt runs
+- [ ] Docs
+- [ ] Submission checks

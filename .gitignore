@@ -1,0 +1,12 @@
+.venv/
+*.log
+*.gguf
+*.db*
+.env
+__pycache__/
+.*cache/
+*.queue
+*.whl
+*.zip
+runtime/
+settings.json
