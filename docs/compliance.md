@@ -26,5 +26,5 @@ Tests refer to tests/test_core.py unless another file is given. The evaluation e
 | Workflow, prompt pack and rubric | docs/architecture.md, prompts/, docs/scoring_rubric.md | File review and schema export | Present |
 | Product, reflection and disclosure | docs/PRD.md, reflection.md, AI_USAGE.md | File review | Present, product targets unmeasured |
 | Setup, Git and walkthrough | README.md, scripts/, docs/interview_preparation.md | Setup, service health and Git history | Local Windows verification |
-| Recording | docs/demo_script.md | 4 minute 45 second script | Recording pending |
+| Recording | [Watch the recording](https://anshtanwar8882.github.io/LeadPilot-AI/LeadPilot.mp4) | Four cases in the browser demo | 3 minutes 23 seconds |
 | Public repository and submission | README.md | [Public repository](https://github.com/Anshtanwar8882/LeadPilot-AI) | Manual submission pending |

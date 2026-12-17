@@ -1,5 +1,9 @@
 # LeadPilot AI
 
+**[Watch the 3-minute, 23-second demo](https://anshtanwar8882.github.io/LeadPilot-AI/LeadPilot.mp4)**
+
+The walkthrough covers a Hot lead and booking (0:20), a Warm lead and follow-up (0:59), a Cold lead (1:33), and an adversarial request sent to human review (1:51). At 2:23, the dashboard shows saved results from the local Python evaluation. The recording includes captions and AI-generated narration.
+
 **[Open the interactive demo](https://anshtanwar8882.github.io/LeadPilot-AI/)** · No installation, sign-up or API key required.
 
 Choose a role, open Lead simulator and select Warm. Qualify the lead, then reply “INR 60000 in 10 days” to see the score rise from 40 to 85. Enter a meeting preference or switch roles. Refresh to reset the demo.
