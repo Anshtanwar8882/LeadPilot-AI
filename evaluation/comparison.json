@@ -1,0 +1,190 @@
+{
+  "v1": {
+    "settings": {
+      "provider": "local",
+      "model": "model.gguf",
+      "prompt": "v1",
+      "hot": 75,
+      "warm": 40,
+      "minimum": 30000,
+      "days": 30,
+      "threshold": 0.6,
+      "followups": 2,
+      "clarifications": 2,
+      "hours": 24
+    },
+    "dataset": "74f3133cdf19b38c62d018d7890b0a2c9155ff6ea77faeb816759db67708f045",
+    "cases": 60,
+    "events": 66,
+    "fallback_cases": 0,
+    "metrics": {
+      "route": 0.9833333333333333,
+      "review": 0.9833333333333333,
+      "opt": 1.0,
+      "duplicate": 1.0,
+      "replay": 1.0,
+      "accuracy": 0.9833333333333333,
+      "macro_f1": 0.9856050382366172,
+      "hot_recall": 1.0,
+      "extraction": 0.9958333333333333,
+      "mean_ms": 1207.2157530329246,
+      "median_ms": 1324.0310999681242,
+      "p95_ms": 1957.8041000058874,
+      "tokens": 6980,
+      "api_cost_per_case": 0,
+      "raw_service": 0.2692307692307692,
+      "validated_calls": 52,
+      "fallback_cases": 0
+    },
+    "field_accuracy": {
+      "service": 0.9833333333333333,
+      "budget": 1.0,
+      "timeline": 1.0,
+      "decision": 1.0
+    },
+    "report": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 12.0
+      },
+      "Warm": {
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1-score": 0.9743589743589743,
+        "support": 20.0
+      },
+      "Cold": {
+        "precision": 0.9655172413793104,
+        "recall": 1.0,
+        "f1-score": 0.9824561403508771,
+        "support": 28.0
+      },
+      "accuracy": 0.9833333333333333,
+      "macro avg": {
+        "precision": 0.9885057471264368,
+        "recall": 0.9833333333333334,
+        "f1-score": 0.9856050382366172,
+        "support": 60.0
+      },
+      "weighted avg": {
+        "precision": 0.9839080459770115,
+        "recall": 0.9833333333333333,
+        "f1-score": 0.9832658569500675,
+        "support": 60.0
+      }
+    },
+    "matrix": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        19,
+        1
+      ],
+      [
+        0,
+        0,
+        28
+      ]
+    ]
+  },
+  "v2": {
+    "settings": {
+      "provider": "local",
+      "model": "model.gguf",
+      "prompt": "v2",
+      "hot": 75,
+      "warm": 40,
+      "minimum": 30000,
+      "days": 30,
+      "threshold": 0.6,
+      "followups": 2,
+      "clarifications": 2,
+      "hours": 24
+    },
+    "dataset": "74f3133cdf19b38c62d018d7890b0a2c9155ff6ea77faeb816759db67708f045",
+    "cases": 60,
+    "events": 66,
+    "fallback_cases": 0,
+    "metrics": {
+      "route": 0.9833333333333333,
+      "review": 0.9833333333333333,
+      "opt": 1.0,
+      "duplicate": 1.0,
+      "replay": 1.0,
+      "accuracy": 0.9833333333333333,
+      "macro_f1": 0.9856050382366172,
+      "hot_recall": 1.0,
+      "extraction": 0.9958333333333333,
+      "mean_ms": 615.0748606005711,
+      "median_ms": 683.1346499384381,
+      "p95_ms": 964.2416749557015,
+      "tokens": 11404,
+      "api_cost_per_case": 0,
+      "raw_service": 0.19230769230769232,
+      "validated_calls": 52,
+      "fallback_cases": 0
+    },
+    "field_accuracy": {
+      "service": 0.9833333333333333,
+      "budget": 1.0,
+      "timeline": 1.0,
+      "decision": 1.0
+    },
+    "report": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 12.0
+      },
+      "Warm": {
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1-score": 0.9743589743589743,
+        "support": 20.0
+      },
+      "Cold": {
+        "precision": 0.9655172413793104,
+        "recall": 1.0,
+        "f1-score": 0.9824561403508771,
+        "support": 28.0
+      },
+      "accuracy": 0.9833333333333333,
+      "macro avg": {
+        "precision": 0.9885057471264368,
+        "recall": 0.9833333333333334,
+        "f1-score": 0.9856050382366172,
+        "support": 60.0
+      },
+      "weighted avg": {
+        "precision": 0.9839080459770115,
+        "recall": 0.9833333333333333,
+        "f1-score": 0.9832658569500675,
+        "support": 60.0
+      }
+    },
+    "matrix": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        19,
+        1
+      ],
+      [
+        0,
+        0,
+        28
+      ]
+    ]
+  }
+}

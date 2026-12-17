@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "service": {
+      "enum": [
+        "web",
+        "app",
+        "seo",
+        "automation",
+        "unknown"
+      ],
+      "title": "Service",
+      "type": "string"
+    },
+    "intent": {
+      "enum": [
+        "buy",
+        "browse",
+        "unknown"
+      ],
+      "title": "Intent",
+      "type": "string"
+    },
+    "budget": {
+      "maxLength": 80,
+      "title": "Budget",
+      "type": "string"
+    },
+    "timeline": {
+      "maxLength": 80,
+      "title": "Timeline",
+      "type": "string"
+    },
+    "authority": {
+      "maxLength": 80,
+      "title": "Authority",
+      "type": "string"
+    }
+  },
+  "required": [
+    "service",
+    "intent",
+    "budget",
+    "timeline",
+    "authority"
+  ],
+  "title": "Facts",
+  "type": "object"
+}
