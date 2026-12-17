@@ -1,8 +1,14 @@
 # LeadPilot AI
 
+**[Open the interactive demo](https://anshtanwar8882.github.io/LeadPilot-AI/)** · No installation, sign-up or API key required.
+
+Choose a role, open Lead simulator and select Warm. Qualify the lead, then reply “INR 60000 in 10 days” to see the score rise from 40 to 85. Enter a meeting preference or switch roles. Refresh to reset the demo.
+
+The GitHub Pages version in `web/` runs entirely in your tab with 48 synthetic leads and a JavaScript adaptation of the rules. Role selection simulates permissions. It has no live LLM, shared database or external messaging. User management is a read-only preview. Evaluation metrics come from the separate local Python runs. Use the full application below for authenticated access and local model inference.
+
 Local agentic CRM for a small technology services team. Website and Instagram-style enquiries enter one inbox. LeadPilot matches contacts, extracts project details, scores fit, simulates a next step and preserves the decision history. **Use fictional data only.** No real Meta, email, Teams or Google Calendar operations occur.
 
-## Try the four-role demo
+## Run the Streamlit demo locally
 
 **Windows x64** · Install [uv](https://docs.astral.sh/uv/) and Git. In PowerShell run
 
