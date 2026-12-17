@@ -6,23 +6,13 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+import workspace
 from agent import Settings, settings
 from crm import Event, db, get, rows
 from workflow import BOOKED, OPT_OUT, REVIEW, allowed, ingest, operate, retry_error
 
 st.set_page_config(page_title="LeadPilot AI", page_icon="✈", layout="wide")
-st.markdown(
-    """<style>
-[data-testid=stSidebar]{background:#112a32}
-[data-testid=stSidebar] *{color:#ecfaf6!important}
-[data-testid=stSidebar] label{padding:6px}
-[data-testid=stMetric]{background:white;border:1px solid #dbe4e6;border-radius:15px;padding:16px}
-[data-testid=stMetricValue]{font-weight:650;letter-spacing:-1px}
-h1,h2,h3{letter-spacing:-.04em}
-.block-container{padding-top:3.8rem;max-width:1440px}
-</style>""",
-    unsafe_allow_html=True,
-)
+workspace.theme()
 pages = [
     "Overview",
     "Lead simulator",
@@ -35,13 +25,7 @@ pages = [
     "Error queue",
     "Settings",
 ]
-with st.sidebar:
-    st.title("◢ LeadPilot AI")
-    st.caption("SALES WORKSPACE")
-    page = st.radio("Navigation", pages, label_visibility="collapsed")
-    st.divider()
-    st.write("◉  Local CRM · Simulation")
-    st.caption("Synthetic enquiries only")
+page = workspace.nav(pages)
 c = db()
 s = settings()
 leads = [get(c, r[0]) for r in c.execute("select id from leads order by updated desc")]
@@ -130,65 +114,47 @@ def detail(d):
     )
 
 
-st.caption("WORKSPACE    /    " + page.upper())
-st.title(page)
+if page != pages[0]:
+    st.title(page)
 if page == pages[0]:
-    st.caption("All channels   •   All time   •   " + s.provider + " / " + s.prompt)
-    for names, values in [
-        (
-            ["Total leads", "🔥 Hot", "☀ Warm", "❄ Cold"],
-            [len(leads)]
-            + [
-                sum(d["result"]["label"] == label for d in leads)
-                for label in ["Hot", "Warm", "Cold"]
-            ],
-        ),
-        (
-            ["Needs review", "Follow-ups", "Simulated bookings", "Open errors"],
-            [
-                count("reviews where resolution is null"),
-                count("actions where kind='followup'"),
-                count("bookings"),
-                count("errors where resolved=0"),
-            ],
-        ),
-    ]:
-        for col, k, v in zip(st.columns(4), names, values):
-            col.metric(k, v)
-    if leads:
-        a, b = st.columns([2, 1])
-        with a.container(border=True):
-            st.subheader("Inbound activity")
-            fig = px.bar(
-                table(
-                    "select substr(at,1,10) as Day, source as Channel,count(*) as Events from events group by 1,2 order by 1"
-                ),
-                x="Day",
-                y="Events",
-                color="Channel",
-                color_discrete_sequence=["#118575", "#f0ab56"],
-            )
-            st.plotly_chart(fig.update_layout(height=280, margin=dict(t=10, b=10)))
-        with b.container(border=True):
-            st.subheader("Lead sources")
-            st.plotly_chart(
-                px.pie(
+    activity = workspace.render(leads, flat, count, table, pages)
+    with activity:
+        if leads:
+            a, b = st.columns([2, 1])
+            with a.container(border=True):
+                st.subheader("Inbound activity")
+                fig = px.bar(
                     table(
-                        "select source,count(distinct lead) as total from events group by source"
+                        "select substr(at,1,10) as Day, source as Channel,count(*) as Events from events group by 1,2 order by 1"
                     ),
-                    names="source",
-                    values="total",
-                    hole=0.68,
-                    color_discrete_sequence=["#118575", "#f0ab56"],
-                ).update_layout(height=280, margin=dict(t=10, b=10))
+                    x="Day",
+                    y="Events",
+                    color="Channel",
+                    color_discrete_sequence=["#f45916", "#ffb188"],
+                )
+                st.plotly_chart(fig.update_layout(height=280, margin=dict(t=10, b=10)))
+            with b.container(border=True):
+                st.subheader("Lead sources")
+                st.plotly_chart(
+                    px.pie(
+                        table(
+                            "select source,count(distinct lead) as total from events group by source"
+                        ),
+                        names="source",
+                        values="total",
+                        hole=0.68,
+                        color_discrete_sequence=["#f45916", "#ffb188"],
+                    ).update_layout(height=280, margin=dict(t=10, b=10))
+                )
+            st.subheader("Recent activity")
+            st.dataframe(
+                table(
+                    "select at,lead,stage,detail from history order by id desc limit 12"
+                ),
+                hide_index=True,
             )
-        st.subheader("Recent activity")
-        st.dataframe(
-            table("select at,lead,stage,detail from history order by id desc limit 12"),
-            hide_index=True,
-        )
-    else:
-        st.info("Open Lead simulator to capture your first enquiry.")
+        else:
+            st.info("Open Lead simulator to capture your first enquiry.")
 elif page == pages[1]:
     examples = json.loads(Path("data/development_leads.json").read_text())
     for col, (k, v) in zip(st.columns(len(examples)), examples.items()):

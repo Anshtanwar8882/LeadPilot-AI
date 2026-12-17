@@ -1,6 +1,10 @@
 [theme]
 base="light"
-primaryColor="#087C70"
-backgroundColor="#F5F8FA"
-secondaryBackgroundColor="#E6EFF0"
-textColor="#16333D"
+primaryColor="#ED500D"
+backgroundColor="#FFFFFF"
+secondaryBackgroundColor="#F6F6F7"
+textColor="#202126"
+borderColor="#E6E6E9"
+baseRadius="0.6rem"
+[client]
+toolbarMode="minimal"
