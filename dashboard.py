@@ -14,7 +14,6 @@ from workflow import BOOKED, OPT_OUT, REVIEW, allowed, ingest, operate, retry_er
 
 st.set_page_config(page_title="LeadPilot AI", page_icon="✈", layout="wide")
 workspace.theme()
-st.html("<style>" + Path("sections.css").read_text(encoding="utf8") + "</style>")
 pages = [
     "Overview",
     "Lead simulator",
@@ -160,10 +159,10 @@ if page == pages[0]:
                     color="Channel",
                     color_discrete_sequence=["#f45916", "#ffb188"],
                 )
-                st.plotly_chart(fig.update_layout(height=280, margin=dict(t=10, b=10)))
+                workspace.chart(fig)
             with b.container(border=True):
                 st.subheader("Lead sources")
-                st.plotly_chart(
+                workspace.chart(
                     px.pie(
                         table(
                             "select source,count(distinct lead) as total from events group by source"
@@ -172,7 +171,7 @@ if page == pages[0]:
                         values="total",
                         hole=0.68,
                         color_discrete_sequence=["#f45916", "#ffb188"],
-                    ).update_layout(height=280, margin=dict(t=10, b=10))
+                    )
                 )
             st.subheader("Recent activity")
             st.dataframe(

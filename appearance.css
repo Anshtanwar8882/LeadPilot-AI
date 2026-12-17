@@ -1,0 +1,9 @@
+.st-key-appearance{background:#eeeef1;border:1px solid #e7e7eb;border-radius:12px;padding:3px}
+.st-key-appearance [data-testid=stHorizontalBlock]{gap:3px}
+.st-key-appearance button[kind]{border:0!important;background:transparent!important;color:#61636c!important;border-radius:9px;box-shadow:none;min-height:32px;padding:2px 3px}
+.st-key-appearance button[kind=primary]{background:white!important;color:#ca4108!important;box-shadow:0 1px 4px #10102017}
+.st-key-appearance button[kind]:hover{color:#ec500d!important}
+.st-key-appearance button p{font-size:13px!important}
+.st-key-appearance button [data-testid=stIconMaterial]{font-size:18px}
+@media(max-width:740px){.st-key-appearance [data-testid=stColumn]{min-width:40%!important;flex:1!important}}
+

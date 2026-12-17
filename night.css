@@ -1,0 +1,54 @@
+:root{color-scheme:dark;--base:#111318;--panel:#1b1e25;--field:#242831;--line:#343943;--ink:#f4f4f7;--muted:#b1b7c3;--accent:#ff9060;--tint:#402a22}
+body,.stApp,[data-testid=stMain],[data-testid=stAppViewContainer],[data-testid=stBottomBlockContainer]{background:var(--base)!important;color:var(--ink)!important}
+[data-testid=stSidebar]{background:#17191f;border-color:var(--line);color:var(--ink)}
+.brand,.local,.pagehead,.alerts .line+.line,.lead-list th,.lead-list td,.lead-list,.box,.mini,.minicard,[data-testid=stExpander] details,[data-testid=stForm],hr,[data-testid=stVerticalBlockBorderWrapper]{border-color:var(--line)!important}
+.brand,.head,.pagehead,.rowtitle,.box,.mini,.minicard,.lead-list table,.local,h1,h2,h3,h4,[data-testid=stWidgetLabel] p,[data-testid=stMarkdownContainer] p,[data-testid=stText],summary{color:var(--ink)}
+.local i{box-shadow:0 0 0 4px #173629}
+.hint,.subtle,.local span,.minicard span,.profile .line,.metric-title,.foot,[data-testid=stCaptionContainer] p,.lead-list th{color:var(--muted)!important}
+.brand small,.minicard:first-child strong,[role=tab][aria-selected=true] p{color:var(--accent)}
+[data-testid=stSidebar] label[data-testid=stRadioOption]{color:var(--muted)}
+[data-testid=stSidebar] label[data-testid=stRadioOption] p,button [data-testid=stMarkdownContainer] p{color:inherit}
+[data-testid=stSidebar] label[data-testid=stRadioOption]:hover,.lead-list tr:hover td,[data-testid=stExpander] summary:hover{background:var(--field)}
+[data-testid=stSidebar] label[data-testid=stRadioOption]:has(:checked){color:var(--accent);background:var(--tint)}
+.st-key-appearance{background:var(--base);border-color:var(--line)}
+.st-key-appearance button[kind]{color:var(--muted)!important}
+.st-key-appearance button[kind=primary]{background:#343841!important;color:var(--accent)!important}
+.box,.mini,.minicard,.lead-list,.lead-list table,[data-testid=stExpander] details,[data-testid=stForm],[class*="st-key-lane"]{background:var(--panel)}
+[class*="st-key-lane"] .mini,.lead-list th{background:var(--field)}
+.minicard:first-child{background:linear-gradient(125deg,#2b211f,#37251f);border-color:#633923!important}
+.track,[data-baseweb=tab-border]{background:#363b45}
+.metric-title i{background:var(--muted)}
+.orange,.Hot,.pagehead i{background:var(--tint);color:var(--accent)}
+.pagehead i:before{background:var(--accent)}
+.green,.blank i{background:#163a30;color:#7ee6b2}
+.blank i:before{background:#7ee6b2}
+.blue,.Cold{background:#213451;color:#a6caff}
+.purple{background:#352b4b;color:#d5b6ff}
+.Warm{background:#41331d;color:#ffda87}
+.stApp button:is([kind=secondary],[kind=secondaryFormSubmit]),.stApp [data-testid=stDownloadButton] button,.stApp [data-testid=stPopover] button{background:var(--field);color:var(--ink)!important;border-color:#414651!important}
+.stApp button:hover{border-color:var(--accent)!important}
+.stApp button:is([kind=primary],[kind=primaryFormSubmit]){color:white!important}
+.stApp .st-key-appearance button[kind=primary]{color:var(--accent)!important}
+.stApp .st-key-scenarios [data-testid=stColumn]:nth-child(1) button{background:var(--tint);color:var(--accent)!important}
+.stApp .st-key-scenarios [data-testid=stColumn]:nth-child(2) button{background:#41331d;color:#ffda87!important}
+.stApp .st-key-scenarios [data-testid=stColumn]:nth-child(3) button{background:#213451;color:#a6caff!important}
+[data-baseweb=input],[data-baseweb=base-input],[data-baseweb=textarea],[data-baseweb=select]>div,[data-testid=stNumberInputContainer],[data-testid=stNumberInputContainer] button,[data-testid=stSelectbox] [role=combobox],[data-testid=stTextInput] [data-baseweb],input,textarea{background-color:var(--field)!important;color:var(--ink)!important;border-color:#414651!important}
+input::placeholder,textarea::placeholder{color:#a3aaba!important;-webkit-text-fill-color:#a3aaba!important}
+input,textarea{-webkit-text-fill-color:var(--ink)}
+[role=listbox],[role=option],[data-baseweb=popover] > div,[data-testid=stPopoverBody],[data-testid=stSelectbox] [data-baseweb=select], [data-testid=stSelectbox] button{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important}
+[role=option]:hover,[role=option][aria-selected=true]{background:var(--tint)!important;color:var(--accent)!important}
+[data-testid=stSelectbox] svg,[data-testid=stTextInput] svg{fill:var(--muted)}
+[role=tab],[data-testid=stSidebarCollapseButton] button,[data-testid=stExpandSidebarButton], [data-testid=stExpander] summary svg,[data-testid=stIconMaterial]{color:inherit}
+[data-testid=stAlertContainer]{background:#362d21!important;color:#ffcf92!important}
+[data-testid=stAlertContainer] p{color:inherit!important}
+[data-testid=stJson] {filter:invert(.91) hue-rotate(180deg);background:white;border-radius:8px;padding:8px}
+[data-testid=stMarkdownContainer] :is(table,th,td,code,pre){background:var(--panel);color:var(--ink);border-color:var(--line)}
+[data-testid=stImage] img{filter:invert(.92) hue-rotate(180deg);border-radius:10px}
+[data-testid=stDataFrame]{filter:invert(.92) hue-rotate(180deg)}
+[data-testid=stButtonGroup] button{color:var(--ink)!important;background:var(--field);border-color:var(--line)}
+[data-testid=stButtonGroup] button[aria-pressed=true]{color:var(--accent)!important;background:var(--tint)}
+
+[data-testid=stTextInputRootElement],[data-testid=stTextArea] div:has(>textarea),[data-testid=stSelectbox] div:has(>input[role=combobox]){background:var(--field)!important;color:var(--ink)!important;border-color:#414651!important}
+[data-testid=stTextInputRootElement]:focus-within,[data-testid=stSelectbox] div:has(>input[role=combobox]):focus-within,[data-testid=stTextArea] div:has(>textarea):focus-within{border-color:var(--accent)!important}
+[data-testid=stSidebarCollapseButton] button,[data-testid=stExpandSidebarButton],[data-testid=stCaptionContainer],.stApp [data-testid=stCaptionContainer] p,[data-testid=stTextInputRootElement] span{color:var(--muted)!important}
+[data-testid=stSelectbox] button{background:transparent!important}

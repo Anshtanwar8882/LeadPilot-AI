@@ -23,7 +23,34 @@ def icon(i):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{paths[i]}"/></svg>'
 
 
+def set_mode(mode):
+    st.session_state.display_mode = mode
+    st.query_params["mode"] = mode
+
+
+def dark():
+    return st.session_state.display_mode == "dark"
+
+
+def chart(fig):
+    ink = "#f4f4f7" if dark() else "#202126"
+    fig.update_layout(
+        template="plotly_dark" if dark() else "plotly_white",
+        font_color=ink,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        height=280,
+        margin=dict(t=10, b=10),
+    )
+    st.plotly_chart(fig, theme=None)
+
+
 def theme():
+    if "display_mode" not in st.session_state:
+        st.session_state.display_mode = (
+            "dark" if st.query_params.get("mode") == "dark" else "light"
+        )
+
     css = Path("workspace.css").read_text(encoding="utf8")
     for i in range(len(paths)):
         css += (
@@ -32,14 +59,27 @@ def theme():
             + quote(icon(i))
             + '")}'
         )
+    for sheet in ["sections.css", "appearance.css"] + (["night.css"] if dark() else []):
+        css += "\n" + Path(sheet).read_text(encoding="utf8")
     st.html("<style>" + css + "</style>")
 
 
 def nav(pages):
     with st.sidebar:
-        st.html(
-            """<div class="brand"><i></i>LeadPilot <small>AI</small></div>"""
-        )
+        st.html("""<div class="brand"><i></i>LeadPilot <small>AI</small></div>""")
+        with st.container(key="appearance"):
+            for col, mode in zip(st.columns(2), ["light", "dark"]):
+                col.button(
+                    mode.title(),
+                    key="choose_" + mode,
+                    icon=f":material/{mode}_mode:",
+                    type="primary"
+                    if st.session_state.display_mode == mode
+                    else "secondary",
+                    width="stretch",
+                    on_click=set_mode,
+                    args=(mode,),
+                )
         page = st.radio("Navigation", pages, key="nav", label_visibility="collapsed")
         st.html(
             '<div class="local"><i></i><div><b>Local workspace</b><br><span>Simulation · Synthetic data</span></div></div>'
