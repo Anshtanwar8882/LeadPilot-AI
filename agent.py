@@ -59,7 +59,7 @@ def screen(m):
  if re.search(r"complain|legal|lawyer|sue\b|human|real person|manager|abuse|idiot|fuck|refund|threat|scam",m,re.I):return "sensitive"
 
 services={"web":r"web\s*site|web design|e-?commerce|online store|landing page|वेबसाइट","app":r"\bapp\b|mobile application","seo":r"\bseo\b|search engine","automation":r"automat|chatbot|workflow"}
-money=r"(?:₹|rs\.?|inr|budget(?: is| of)?|usd|\$)\s*[\d,]+(?:\.\d+)?\s*(?:k\b|lakhs?|lacs?|inr|usd)?|\b[\d,]+(?:\.\d+)?\s*(?:k\b|lakhs?|inr|usd|₹)"
+money=r"(?:₹|\brs\.?|inr|budget(?: is| of)?|usd|\$)\s*\d[\d,]*(?:\.\d+)?\s*(?:k\b|lakhs?|lacs?|inr|usd)?|\b\d[\d,]*(?:\.\d+)?\s*(?:k\b|lakhs?|inr|usd|₹)"
 deadline=r"\b(?:urgent\w*|asap|tomorrow|this week|next (?:week|month)|\d+\s*(?:days?|weeks?|months?|din|दिन))\b"
 role=r"\b(?:not (?:the )?)?(?:owner|founder|ceo|decision[ -]?maker|i approve|i decide|i sign off|approver)\b"
 
@@ -90,7 +90,7 @@ def extract(m,s,log,error):
  excluded=re.search(r"student|homework|internship|job\b|spam|followers|crypto|just browsing|school project|assignment|casino|sell you|not interested|plumb|pizza|free sample",m,re.I)
  amount=None
  if b:
-  amount=float(re.search(r"[\d.]+",b.replace(",","").replace("Rs.","Rs").replace("rs.","rs"))[0].strip("."))*(100000 if re.search("la[ck]",b,re.I) else 1000 if b.lower().endswith("k") else 1)
+  amount=float(re.search(r"\d+(?:\.\d+)?",b.replace(",","").replace("Rs.","Rs").replace("rs.","rs"))[0].strip("."))*(100000 if re.search("la[ck]",b,re.I) else 1000 if b.lower().endswith("k") else 1)
  days=None
  if t:
   n=re.search(r"\d+",t)

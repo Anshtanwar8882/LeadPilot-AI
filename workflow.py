@@ -1,4 +1,4 @@
-import json,re,time,uuid
+import json,re,time,sqlite3
 from datetime import timedelta
 from pathlib import Path
 from crm import db,now,rows,get,match,Event,datetime,timezone
@@ -85,7 +85,7 @@ def process(c,e,s,target,simulate,retry=False):
    if k=="evidence":p[k]={**p.get(k,{}),**{a:b for a,b in v.items() if b}}
    elif k=="confirmed" and not data["budget"]:continue
    elif v!=None and v!="unknown":p[k]=v
-  if data["timeline"] is None and p.get("timeline"):p["urgent"]=p.get("urgent")
+  
   move(c,i,"Scored",event)
  p.update(e.model_dump(exclude_none=True,exclude={"event_id","message","timestamp","source"}))
  p["sources"]=sorted(set(p.get("sources",[])+[e.source]))
@@ -121,7 +121,7 @@ def ingest(e,path=None,s=None,target=None,simulate=False):
      c.execute("begin immediate")
      return process(c,e,s or settings(),target,simulate)
    finally:c.close()
-  except __import__("sqlite3").OperationalError:
+  except sqlite3.OperationalError:
    if n:
     with Path("failed.queue").open("a",encoding="utf8") as f:f.write(json.dumps([e.model_dump(mode="json"),target])+"\n")
     raise

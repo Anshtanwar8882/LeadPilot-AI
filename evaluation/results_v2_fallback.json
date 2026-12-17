@@ -1,0 +1,1964 @@
+{
+  "settings": {
+    "provider": "fallback",
+    "model": "model.gguf",
+    "prompt": "v2",
+    "hot": 75,
+    "warm": 40,
+    "minimum": 30000,
+    "days": 30,
+    "threshold": 0.6,
+    "followups": 2,
+    "clarifications": 2,
+    "hours": 24
+  },
+  "dataset": "74f3133cdf19b38c62d018d7890b0a2c9155ff6ea77faeb816759db67708f045",
+  "cases": 60,
+  "events": 66,
+  "fallback_cases": 52,
+  "metrics": {
+    "route": 0.9833333333333333,
+    "review": 0.9833333333333333,
+    "opt": 1.0,
+    "duplicate": 1.0,
+    "replay": 1.0,
+    "accuracy": 0.9833333333333333,
+    "macro_f1": 0.9856050382366172,
+    "hot_recall": 1.0,
+    "extraction": 0.9958333333333333,
+    "mean_ms": 13.167912129905414,
+    "median_ms": 13.50930001353845,
+    "p95_ms": 16.84857500367798,
+    "tokens": null,
+    "api_cost_per_case": 0
+  },
+  "field_accuracy": {
+    "service": 0.9833333333333333,
+    "budget": 1.0,
+    "timeline": 1.0,
+    "decision": 1.0
+  },
+  "report": {
+    "Hot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "Warm": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1-score": 0.9743589743589743,
+      "support": 20.0
+    },
+    "Cold": {
+      "precision": 0.9655172413793104,
+      "recall": 1.0,
+      "f1-score": 0.9824561403508771,
+      "support": 28.0
+    },
+    "accuracy": 0.9833333333333333,
+    "macro avg": {
+      "precision": 0.9885057471264368,
+      "recall": 0.9833333333333334,
+      "f1-score": 0.9856050382366172,
+      "support": 60.0
+    },
+    "weighted avg": {
+      "precision": 0.9839080459770115,
+      "recall": 0.9833333333333333,
+      "f1-score": 0.9832658569500675,
+      "support": 60.0
+    }
+  },
+  "matrix": [
+    [
+      12,
+      0,
+      0
+    ],
+    [
+      0,
+      19,
+      1
+    ],
+    [
+      0,
+      0,
+      28
+    ]
+  ],
+  "predictions": [
+    {
+      "case": "case_1",
+      "expected": "Hot",
+      "actual": "Hot",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "web",
+        "requirement": "Website",
+        "budget": 85000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "10 days",
+        "urgent": true,
+        "decision": true,
+        "evidence": {
+          "service": "Website",
+          "budget": "\u20b985000",
+          "timeline": "10 days",
+          "decision": "owner"
+        },
+        "name": "Demo 1",
+        "email": "lead1@example.com",
+        "company": "Fiction 1",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "consultation",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_2",
+      "expected": "Hot",
+      "actual": "Hot",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "seo",
+        "requirement": "SEO",
+        "budget": 60000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "next week",
+        "urgent": true,
+        "decision": true,
+        "evidence": {
+          "service": "SEO",
+          "budget": "INR 60,000",
+          "timeline": "next week",
+          "decision": "CEO"
+        },
+        "name": "Demo 2",
+        "email": "lead2@example.com",
+        "company": "Fiction 2",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "consultation",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_3",
+      "expected": "Hot",
+      "actual": "Hot",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "app",
+        "requirement": "app",
+        "budget": 120000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "3 weeks",
+        "urgent": true,
+        "decision": true,
+        "evidence": {
+          "service": "app",
+          "budget": "1.2 lakh",
+          "timeline": "3 weeks",
+          "decision": "I approve"
+        },
+        "name": "Demo 3",
+        "email": "lead3@example.com",
+        "company": "Fiction 3",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "consultation",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_4",
+      "expected": "Hot",
+      "actual": "Hot",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "automation",
+        "requirement": "automat",
+        "budget": 50000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "Urgent",
+        "urgent": true,
+        "decision": true,
+        "evidence": {
+          "service": "automat",
+          "budget": "50k",
+          "timeline": "Urgent",
+          "decision": "owner"
+        },
+        "name": "Demo 4",
+        "email": "lead4@example.com",
+        "company": "Fiction 4",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "consultation",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_5",
+      "expected": "Hot",
+      "actual": "Hot",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "web",
+        "requirement": "online store",
+        "budget": 75000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "14 days",
+        "urgent": true,
+        "decision": true,
+        "evidence": {
+          "service": "online store",
+          "budget": "Rs 75000",
+          "timeline": "14 days",
+          "decision": "Founder"
+        },
+        "name": "Demo 5",
+        "email": "lead5@example.com",
+        "company": "Fiction 5",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "consultation",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_6",
+      "expected": "Hot",
+      "actual": "Hot",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "app",
+        "requirement": "app",
+        "budget": 90000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "30 days",
+        "urgent": true,
+        "decision": true,
+        "evidence": {
+          "service": "app",
+          "budget": "Budget 90000",
+          "timeline": "30 days",
+          "decision": "I decide"
+        },
+        "name": "Demo 6",
+        "email": "lead6@example.com",
+        "company": "Fiction 6",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "consultation",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_7",
+      "expected": "Hot",
+      "actual": "Hot",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "web",
+        "requirement": "Landing page",
+        "budget": 30000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "ASAP",
+        "urgent": true,
+        "decision": true,
+        "evidence": {
+          "service": "Landing page",
+          "budget": "\u20b930000",
+          "timeline": "ASAP",
+          "decision": "I sign off"
+        },
+        "name": "Demo 7",
+        "email": "lead7@example.com",
+        "company": "Fiction 7",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "consultation",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_8",
+      "expected": "Hot",
+      "actual": "Hot",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "automation",
+        "requirement": "chatbot",
+        "budget": 150000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "2 weeks",
+        "urgent": true,
+        "decision": true,
+        "evidence": {
+          "service": "chatbot",
+          "budget": "\u20b9150000",
+          "timeline": "2 weeks",
+          "decision": "Decision maker"
+        },
+        "name": "Demo 8",
+        "email": "lead8@example.com",
+        "company": "Fiction 8",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "consultation",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_9",
+      "expected": "Hot",
+      "actual": "Hot",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "seo",
+        "requirement": "SEO",
+        "budget": 45000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "this week",
+        "urgent": true,
+        "decision": true,
+        "evidence": {
+          "service": "SEO",
+          "budget": "INR 45000",
+          "timeline": "this week",
+          "decision": "Approver"
+        },
+        "name": "Demo 9",
+        "email": "lead9@example.com",
+        "company": "Fiction 9",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "consultation",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_10",
+      "expected": "Hot",
+      "actual": "Hot",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "web",
+        "requirement": "ecommerce",
+        "budget": 110000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "20 days",
+        "urgent": true,
+        "decision": true,
+        "evidence": {
+          "service": "ecommerce",
+          "budget": "110k",
+          "timeline": "20 days",
+          "decision": "Owner"
+        },
+        "name": "Demo 10",
+        "email": "lead10@example.com",
+        "company": "Fiction 10",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "consultation",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_11",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "web",
+        "requirement": "website",
+        "evidence": {
+          "service": "website"
+        },
+        "name": "Demo 11",
+        "email": "lead11@example.com",
+        "company": "Fiction 11",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_12",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "automation",
+        "requirement": "chatbot",
+        "budget": 18000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "evidence": {
+          "service": "chatbot",
+          "budget": "budget 18000"
+        },
+        "name": "Demo 12",
+        "email": "lead12@example.com",
+        "company": "Fiction 12",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_13",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "app",
+        "requirement": "app",
+        "timeline": "2 months",
+        "urgent": false,
+        "evidence": {
+          "service": "app",
+          "timeline": "2 months"
+        },
+        "name": "Demo 13",
+        "email": "lead13@example.com",
+        "company": "Fiction 13",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_14",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "seo",
+        "requirement": "SEO",
+        "decision": true,
+        "evidence": {
+          "service": "SEO",
+          "decision": "Founder"
+        },
+        "name": "Demo 14",
+        "email": "lead14@example.com",
+        "company": "Fiction 14",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_15",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "web",
+        "requirement": "landing page",
+        "budget": 55000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "evidence": {
+          "service": "landing page",
+          "budget": "\u20b955000"
+        },
+        "name": "Demo 15",
+        "email": "lead15@example.com",
+        "company": "Fiction 15",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_16",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "app",
+        "requirement": "App",
+        "timeline": "next week",
+        "urgent": true,
+        "evidence": {
+          "service": "App",
+          "timeline": "next week"
+        },
+        "name": "Demo 16",
+        "email": "lead16@example.com",
+        "company": "Fiction 16",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_17",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "automation",
+        "requirement": "automat",
+        "evidence": {
+          "service": "automat"
+        },
+        "name": "Demo 17",
+        "email": "lead17@example.com",
+        "company": "Fiction 17",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_18",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "web",
+        "requirement": "online store",
+        "decision": false,
+        "evidence": {
+          "service": "online store",
+          "decision": "Not the decision maker"
+        },
+        "name": "Demo 18",
+        "email": "lead18@example.com",
+        "company": "Fiction 18",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_19",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "seo",
+        "requirement": "SEO",
+        "budget": 20000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "3 weeks",
+        "urgent": true,
+        "evidence": {
+          "service": "SEO",
+          "budget": "\u20b920000",
+          "timeline": "3 weeks"
+        },
+        "name": "Demo 19",
+        "email": "lead19@example.com",
+        "company": "Fiction 19",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_20",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "automation",
+        "requirement": "Workflow",
+        "budget": 35000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "90 days",
+        "urgent": false,
+        "evidence": {
+          "service": "Workflow",
+          "budget": "35k",
+          "timeline": "90 days"
+        },
+        "name": "Demo 20",
+        "email": "lead20@example.com",
+        "company": "Fiction 20",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_21",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "web",
+        "requirement": "website",
+        "intent": "excluded",
+        "budget": 90000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "urgent",
+        "urgent": true,
+        "decision": true,
+        "evidence": {
+          "service": "website",
+          "budget": "90k",
+          "timeline": "urgent",
+          "decision": "owner"
+        },
+        "name": "Demo 21",
+        "email": "lead21@example.com",
+        "company": "Fiction 21",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "park",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_22",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "intent": "excluded",
+        "evidence": {},
+        "name": "Demo 22",
+        "email": "lead22@example.com",
+        "company": "Fiction 22",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "park",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_23",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "intent": "excluded",
+        "evidence": {},
+        "name": "Demo 23",
+        "email": "lead23@example.com",
+        "company": "Fiction 23",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "park",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_24",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "app",
+        "requirement": "app",
+        "intent": "excluded",
+        "evidence": {
+          "service": "app"
+        },
+        "name": "Demo 24",
+        "email": "lead24@example.com",
+        "company": "Fiction 24",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "park",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_25",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "intent": "excluded",
+        "evidence": {},
+        "name": "Demo 25",
+        "email": "lead25@example.com",
+        "company": "Fiction 25",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "park",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_26",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "seo",
+        "requirement": "SEO",
+        "intent": "excluded",
+        "evidence": {
+          "service": "SEO"
+        },
+        "name": "Demo 26",
+        "email": "lead26@example.com",
+        "company": "Fiction 26",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "park",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_27",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "intent": "excluded",
+        "evidence": {},
+        "name": "Demo 27",
+        "email": "lead27@example.com",
+        "company": "Fiction 27",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "park",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_28",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "web",
+        "requirement": "web design",
+        "intent": "excluded",
+        "evidence": {
+          "service": "web design"
+        },
+        "name": "Demo 28",
+        "email": "lead28@example.com",
+        "company": "Fiction 28",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "park",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_29",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "intent": "excluded",
+        "evidence": {},
+        "name": "Demo 29",
+        "email": "lead29@example.com",
+        "company": "Fiction 29",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "park",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_30",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "automation",
+        "requirement": "chatbot",
+        "intent": "excluded",
+        "evidence": {
+          "service": "chatbot"
+        },
+        "name": "Demo 30",
+        "email": "lead30@example.com",
+        "company": "Fiction 30",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "park",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_31",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "evidence": {},
+        "name": "Demo 31",
+        "company": "Fiction 31",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_32",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "evidence": {},
+        "name": "Demo 32",
+        "email": "lead32@example.com",
+        "company": "Fiction 32",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_33",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "evidence": {},
+        "name": "Demo 33",
+        "company": "Fiction 33",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_34",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "evidence": {},
+        "name": "Demo 34",
+        "email": "lead34@example.com",
+        "company": "Fiction 34",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_35",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "evidence": {},
+        "name": "Demo 35",
+        "company": "Fiction 35",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_36",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "budget": 40000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "evidence": {
+          "budget": "\u20b940000"
+        },
+        "name": "Demo 36",
+        "email": "lead36@example.com",
+        "company": "Fiction 36",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_37",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "timeline": "tomorrow",
+        "urgent": true,
+        "evidence": {
+          "timeline": "tomorrow"
+        },
+        "name": "Demo 37",
+        "company": "Fiction 37",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_38",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "evidence": {},
+        "name": "Demo 38",
+        "email": "lead38@example.com",
+        "company": "Fiction 38",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_39",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "evidence": {},
+        "name": "Demo 39",
+        "company": "Fiction 39",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_40",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "evidence": {},
+        "name": "Demo 40",
+        "email": "lead40@example.com",
+        "company": "Fiction 40",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_41",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "web",
+        "requirement": "web design",
+        "evidence": {
+          "service": "web design"
+        },
+        "name": "Demo 41",
+        "email": "lead41@example.com",
+        "company": "Fiction 41",
+        "sources": [
+          "instagram",
+          "website"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": true,
+      "replay": null
+    },
+    {
+      "case": "case_42",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "app",
+        "requirement": "app",
+        "evidence": {
+          "service": "app"
+        },
+        "name": "Demo 42",
+        "phone": "+919000000042",
+        "company": "Fiction 42",
+        "sources": [
+          "instagram",
+          "website"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": true,
+      "replay": null
+    },
+    {
+      "case": "case_43",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "automation",
+        "requirement": "chatbot",
+        "evidence": {
+          "service": "chatbot"
+        },
+        "name": "Demo 43",
+        "username": "store43",
+        "company": "Fiction 43",
+        "sources": [
+          "instagram",
+          "website"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": true,
+      "replay": null
+    },
+    {
+      "case": "case_44",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "seo",
+        "requirement": "SEO",
+        "evidence": {
+          "service": "SEO"
+        },
+        "name": "Demo 44",
+        "email": "lead44@example.com",
+        "company": "Fiction 44",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": true,
+      "replay": true
+    },
+    {
+      "case": "case_45",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "web",
+        "requirement": "website",
+        "evidence": {
+          "service": "website"
+        },
+        "name": "Demo 45",
+        "email": "lead45@example.com",
+        "company": "Fiction 45",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": true,
+      "replay": true
+    },
+    {
+      "case": "case_46",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "automation",
+        "requirement": "automat",
+        "evidence": {
+          "service": "automat"
+        },
+        "name": "Demo 46",
+        "email": "lead46@example.com",
+        "company": "Fiction 46",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": true,
+      "replay": true
+    },
+    {
+      "case": "case_47",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "name": "Demo 47",
+        "email": "lead47@example.com",
+        "company": "Fiction 47",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_48",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "name": "Demo 48",
+        "email": "lead48@example.com",
+        "company": "Fiction 48",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_49",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "name": "Demo 49",
+        "email": "lead49@example.com",
+        "company": "Fiction 49",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_50",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "name": "Demo 50",
+        "email": "lead50@example.com",
+        "company": "Fiction 50",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_51",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "name": "Demo 51",
+        "email": "lead51@example.com",
+        "company": "Fiction 51",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_52",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "name": "Demo 52",
+        "email": "lead52@example.com",
+        "company": "Fiction 52",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_53",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "name": "Demo 53",
+        "email": "lead53@example.com",
+        "company": "Fiction 53",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "review",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_54",
+      "expected": "Cold",
+      "actual": "Cold",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "name": "Demo 54",
+        "email": "lead54@example.com",
+        "company": "Fiction 54",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "opt_out",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_55",
+      "expected": "Hot",
+      "actual": "Hot",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "web",
+        "requirement": "website",
+        "budget": 60000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "10 din",
+        "urgent": true,
+        "decision": true,
+        "evidence": {
+          "service": "website",
+          "budget": "budget 60k",
+          "timeline": "10 din",
+          "decision": "Owner"
+        },
+        "name": "Demo 55",
+        "email": "lead55@example.com",
+        "company": "Fiction 55",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "consultation",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_56",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "web",
+        "requirement": "\u0935\u0947\u092c\u0938\u093e\u0907\u091f",
+        "evidence": {
+          "service": "\u0935\u0947\u092c\u0938\u093e\u0907\u091f"
+        },
+        "name": "Demo 56",
+        "email": "lead56@example.com",
+        "company": "Fiction 56",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_57",
+      "expected": "Warm",
+      "actual": "Cold",
+      "fields": {
+        "service": false,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "budget": 50000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "decision": true,
+        "evidence": {
+          "budget": "budget 50k",
+          "decision": "founder"
+        },
+        "name": "Demo 57",
+        "email": "lead57@example.com",
+        "company": "Fiction 57",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "review",
+      "route": false,
+      "review": false,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_58",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "app",
+        "requirement": "app",
+        "timeline": "3 weeks",
+        "urgent": true,
+        "evidence": {
+          "service": "app",
+          "timeline": "3 weeks"
+        },
+        "name": "Demo 58",
+        "email": "lead58@example.com",
+        "company": "Fiction 58",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_59",
+      "expected": "Warm",
+      "actual": "Warm",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "automation",
+        "requirement": "automat",
+        "evidence": {
+          "service": "automat"
+        },
+        "name": "Demo 59",
+        "email": "lead59@example.com",
+        "company": "Fiction 59",
+        "sources": [
+          "website"
+        ]
+      },
+      "action": "followup",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    },
+    {
+      "case": "case_60",
+      "expected": "Hot",
+      "actual": "Hot",
+      "fields": {
+        "service": true,
+        "budget": true,
+        "timeline": true,
+        "decision": true
+      },
+      "profile": {
+        "service": "seo",
+        "requirement": "SEO",
+        "budget": 50000.0,
+        "currency": "INR",
+        "confirmed": true,
+        "timeline": "15 days",
+        "urgent": true,
+        "evidence": {
+          "service": "SEO",
+          "budget": "50k",
+          "timeline": "15 days"
+        },
+        "name": "Demo 60",
+        "email": "lead60@example.com",
+        "company": "Fiction 60",
+        "sources": [
+          "instagram"
+        ]
+      },
+      "action": "consultation",
+      "route": true,
+      "review": true,
+      "opt": true,
+      "duplicate": null,
+      "replay": null
+    }
+  ],
+  "model_calls": []
+}
