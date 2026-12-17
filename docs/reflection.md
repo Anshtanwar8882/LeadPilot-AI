@@ -1,0 +1,7 @@
+# Engineering reflection
+
+The useful boundary in this project is between extraction and permission. The first local smoke test returned an app for a website enquiry. The JSON was valid. A schema protected the parser but did nothing for truth. Checking literal evidence, separating the score from the model and refusing to send when confidence drops are the strongest parts of the design.
+
+Both variants found all twelve Hot leads after validation. The fallback run also classified 59 of 60 correctly. There is no demonstrated classification lift from the LLM on these cases. A 135M model makes local execution inexpensive, but raw service predictions were poor. V1 used 6,980 tokens and averaged about 1.21 seconds per event. V2 used 11,404 and averaged 0.62 seconds. The sequential runs do not isolate hardware load. Zero API charges still leave hardware and electricity costs.
+
+SQLite and an explicit state machine make event replay easy to explain. Holding a write lock through inference limits throughput and can delay opt-outs. Regex screening also misses unfamiliar phrasing. Synthetic-only use matters because masking is partial and the operational database contains unredacted payloads. I would prioritize independent adversarial conversations, a stronger model and evidence-level evaluation before integrating a real sender. A consent check immediately before delivery, access controls and short retention would be prerequisites for real contacts.

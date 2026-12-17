@@ -1,0 +1,82 @@
+# LeadPilot AI
+
+Local agentic CRM for a small technology services team. Website and Instagram-style enquiries enter one inbox. LeadPilot matches contacts, extracts project details, scores fit, simulates a next step and preserves the decision history. **Use fictional data only.** No real Meta, email, Teams or Google Calendar operations occur.
+
+## Windows quick start
+
+Use 64-bit Windows with PowerShell, uv and curl.exe. Run from the repository root. Setup uses CPython 3.11 and a Windows-specific llama.cpp wheel. The first run downloads dependencies and a checksum-verified 112 MB [SmolLM2-135M-Instruct Q5_K_M](https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF) model. No paid key is required.
+
+```powershell
+.\scripts\setup.ps1
+.\.venv\Scripts\python.exe -m scripts.seed_database
+.\scripts\run.ps1
+```
+
+The optional seed reuses fixed event IDs. For a separate demo set `$env:CRM_DB='practice.db'` before seeding and launching. Start the services only once. Open [dashboard](http://127.0.0.1:8501) and [interactive API](http://127.0.0.1:8000/docs). The launch script runs hidden processes. For visible logs and Ctrl+C shutdown, run these in separate terminals instead.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m streamlit run dashboard.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Open Lead simulator, choose Warm, and qualify. Reply with “Budget INR 55000 within 20 days”. Select a preferred meeting platform and type a time with zone. The saved booking is only a proposal. Use Human review to assign and close a complaint. Use Settings to change future decisions. Open Error queue after storage recovery to import spooled events.
+
+## Webhook examples
+
+POST one JSON object to `http://127.0.0.1:8000/webhook`. Use unique global event IDs. Replaying an ID returns current state. These two events share an email. No real account is needed.
+
+```json
+{"event_id":"ig001","source":"instagram","username":"fictional_shop","email":"shop@example.com","message":"We need an online store."}
+```
+
+```json
+{"event_id":"web001","source":"website","name":"Demo Owner","email":"shop@example.com","company":"Example Retail","message":"Owner here. Budget INR 80000 within 2 weeks."}
+```
+
+Invalid bodies return 422 and conflicting matched identities return 409. The simulator calls the same Python service directly. Only supplied form identifiers participate in matching. Use a shared identifier or the reply control. Ten-digit domestic numbers default to India.
+
+## Implementation map
+
+| Location | Responsibility |
+|---|---|
+| api.py and crm.py | FastAPI, typed normalization, sqlite3 schema and exact identity keys |
+| agent.py and prompts/ | Pydantic, local llama.cpp, Ollama, Gemini, JSON repair and evidence validation |
+| workflow.py | State machine, consent, clarification, scoring, review, action limits and retry |
+| dashboard.py | Streamlit, pandas, Plotly, pipeline, CSV, audit and evaluation |
+| data/ and evaluation/ | Frozen cases, development examples, scikit-learn metrics, run JSON and charts |
+| scripts/ and tests/ | Setup, launch, seeding, pytest and Streamlit AppTest |
+| docs/ | Architecture, product, evaluation, walkthrough and submission evidence |
+
+The [workflow diagram](docs/architecture.md) explains the explicit state machine and transaction boundaries. Using sqlite3 directly keeps write locking visible. The [rubric](docs/scoring_rubric.md) defines the INR 30,000 floor, 30-day window and 75/40 cutoffs. Warm replies include up to two questions per message for up to two messages, within two follow-ups per seven days. A 24-hour limit applies to unsolicited sends. All current sends respond to inbound events. There is no background drip scheduler. Unanswered leads keep the conservative score. Cold records are parked.
+
+## Provider configuration
+
+Settings writes local settings.json. Use **local** with model.gguf and v1 by default. Without the file the initial provider is **fallback**, a deterministic parser. For **ollama**, start a local server on port 11434 and enter an installed chat model tag. For **gemini**, copy .env.example to .env, supply GEMINI_API_KEY, restart and enter an available model ID. This option sends messages to Google and may incur charges. Neither optional provider was live-tested. CRM_DB selects the SQLite file. Never commit settings, .env, raw storage or downloaded model files.
+
+## Verification
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m evaluation.evaluate --provider local --prompt v1
+.\.venv\Scripts\python.exe -m evaluation.evaluate --provider local --prompt v2
+.\.venv\Scripts\python.exe -m evaluation.compare
+```
+
+Run from the root. Evaluation uses fresh temporary databases and overwrites the corresponding evaluation artifacts. For the rules-only baseline run `python -m evaluation.evaluate --provider fallback --prompt v2` with the virtual environment active. Check fallback counts before interpreting any provider run.
+
+33 tests passed on Windows. The [measured report](docs/evaluation_report.md) covers 60 scenarios and 66 submissions per prompt. Both workflows scored 59/60, detected all 12 Hot leads and routed 59/60 correctly. Both had zero fallback cases. V1 gave 26.92% raw service accuracy versus V2 at 19.23%. The deterministic baseline also scored 59/60. Evidence checks dominate on this synthetic set. No incremental classification benefit is established.
+
+## Boundaries and submission
+
+Keep services on loopback. There is no authentication, encrypted storage or automatic retention policy. Audit masks common phone and email patterns. Names, operational payloads and recovery files remain accessible locally. Pattern matching can miss negation, adversarial language or unusual budgets. SQLite serializes writes during inference. The timeout stops waiting but cannot interrupt a running native call. A full disk can also prevent spooling. These are pilot constraints.
+
+Codex generated and tested this implementation. Read the [AI disclosure](docs/AI_USAGE.md), [prompt notes](prompts/design_notes.md), [mini PRD](docs/PRD.md), [reflection](docs/reflection.md), [recording script](docs/demo_script.md), [48 interview questions](docs/interview_preparation.md) and [compliance matrix](docs/compliance.md).
+
+After approval, create an empty public GitHub repository named LeadPilot-AI. Suggested description: Agentic CRM for lead qualification, explainable scoring and human handover with a reproducible evaluation harness. Replace ACCOUNT below with the destination account.
+
+```powershell
+git remote add origin https://github.com/ACCOUNT/LeadPilot-AI.git
+git push -u origin HEAD:main
+```
+
+Record the walkthrough, check the public links and submit them manually. No publishing, recording or application submission is performed by the code.
