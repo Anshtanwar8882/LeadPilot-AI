@@ -11,6 +11,6 @@
 - [x] 9. Compare two real local prompt runs, 66 events each
 - [x] 10. Prepare assessment docs and recording script
 - [x] 11. Check setup, loopback health, replay, Ruff, tracked files and Git diff
-- [ ] External delivery requires approval to publish, a recorded walkthrough and manual submission
+- [ ] Record the walkthrough and submit the links manually
 
 Run the README verification commands to reproduce. The optional Ollama and Gemini configurations remain unverified. See docs/compliance.md for remaining limits.

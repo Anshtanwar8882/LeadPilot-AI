@@ -10,7 +10,7 @@ Local agentic CRM for a small technology services team. Website and Instagram-st
 git clone https://github.com/Anshtanwar8882/LeadPilot-AI.git
 cd LeadPilot-AI
 uv venv --python 3.11
-uv pip install --link-mode copy -r requirements.txt
+uv pip install --link-mode copy -r requirements-demo.txt
 .\run-demo.cmd
 ```
 

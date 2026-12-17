@@ -27,4 +27,4 @@ Tests refer to tests/test_core.py unless another file is given. The evaluation e
 | Product, reflection and disclosure | docs/PRD.md, reflection.md, AI_USAGE.md | File review | Present, product targets unmeasured |
 | Setup, Git and walkthrough | README.md, scripts/, docs/interview_preparation.md | Setup, service health and Git history | Local Windows verification |
 | Recording | docs/demo_script.md | 4 minute 45 second script | Recording pending |
-| Public repository and submission | README.md | No Git remote | Awaiting publication approval and manual submission |
+| Public repository and submission | README.md | [Public repository](https://github.com/Anshtanwar8882/LeadPilot-AI) | Manual submission pending |
