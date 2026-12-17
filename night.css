@@ -52,3 +52,6 @@ input,textarea{-webkit-text-fill-color:var(--ink)}
 [data-testid=stTextInputRootElement]:focus-within,[data-testid=stSelectbox] div:has(>input[role=combobox]):focus-within,[data-testid=stTextArea] div:has(>textarea):focus-within{border-color:var(--accent)!important}
 [data-testid=stSidebarCollapseButton] button,[data-testid=stExpandSidebarButton],[data-testid=stCaptionContainer],.stApp [data-testid=stCaptionContainer] p,[data-testid=stTextInputRootElement] span{color:var(--muted)!important}
 [data-testid=stSelectbox] button{background:transparent!important}
+[data-testid=stMain]:has(.st-key-entry){background:radial-gradient(ellipse at 50% -20%,#39251c,transparent 58%),var(--base)!important}
+.st-key-entry [data-testid=stForm]{background:var(--panel)}
+.secure{color:var(--muted)}

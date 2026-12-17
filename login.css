@@ -1,0 +1,14 @@
+[data-testid=stMain]:has(.st-key-entry){background:radial-gradient(ellipse at 50% -20%,#ffe5d6,transparent 55%),#f8f8fa}
+.st-key-entry{max-width:420px!important;margin:3vh auto 32px;gap:18px}
+.st-key-entry .brand{justify-content:center;padding:0;border:none;font-size:26px}
+.st-key-entry .brand i{width:37px;height:37px}
+.st-key-entry .st-key-appearance{max-width:180px;margin:auto}
+.st-key-entry [data-testid=stForm]{padding:28px;background:white;border-radius:18px;box-shadow:0 14px 44px #3026200a}
+.welcome{text-align:center;margin-bottom:6px}
+.welcome h1{font-size:25px!important;padding:0 0 3px!important}
+.secure{text-align:center;font-size:12px;color:#777984}
+.st-key-entry [data-testid=stCaptionContainer] p{text-align:center}
+.st-key-entry [data-testid=stFormSubmitButton] button{margin-top:6px;min-height:43px}
+.st-key-entry [data-testid=stAlertContainer] p{font-size:13px}
+@media(max-height:750px){.st-key-entry{margin:0 auto;gap:12px}.st-key-entry [data-testid=stForm]{padding:20px 24px}}
+

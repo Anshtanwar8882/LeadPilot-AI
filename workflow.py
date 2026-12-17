@@ -334,9 +334,14 @@ def recover_spool(c):
         file.unlink(missing_ok=True)
 
 
-def retry_error(c, key, s=None):
+def retry_error(c, key, s=None, *, token=None):
     with c:
         c.execute("begin immediate")
+        if token is not None:
+            import access
+
+            actor = access.require(c, token, "retry")
+            access.log(c, actor["id"], "Retry error", key)
         row = c.execute(
             "select * from errors where id=? and resolved=0", (key,)
         ).fetchone()
@@ -374,8 +379,12 @@ def retry_error(c, key, s=None):
 
 
 def operate(c, i, owner, status, note="", booking=None):
-    with c:
-        c.execute("begin immediate")
+    from contextlib import nullcontext
+
+    own = not c.in_transaction
+    with c if own else nullcontext():
+        if own:
+            c.execute("begin immediate")
         d = get(c, i)
         if status != d["status"]:
             if status not in ("Closed", REVIEW, OPT_OUT, BOOKED):

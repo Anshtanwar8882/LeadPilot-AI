@@ -6,14 +6,16 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+import access as auth
+import accounts
 import panels as ui
 import workspace
 from agent import Settings, settings
-from crm import Event, db, get, rows
-from workflow import BOOKED, OPT_OUT, REVIEW, allowed, ingest, operate, retry_error
+from crm import Event, db, rows
+from workflow import BOOKED, OPT_OUT, REVIEW, allowed, retry_error
 
 st.set_page_config(page_title="LeadPilot AI", page_icon="✈", layout="wide")
-workspace.theme()
+
 pages = [
     "Overview",
     "Lead simulator",
@@ -25,11 +27,21 @@ pages = [
     "Evaluation lab",
     "Error queue",
     "Settings",
+    "User management",
 ]
-page = workspace.nav(pages)
 c = db()
+auth.init(c)
+initial = auth.session(c, st.session_state.get("auth_token"))
+workspace.theme(auth.PAGES[initial["role"]] if initial else None)
+token, user = accounts.gate(c)
+role = user["role"]
+executive = role == auth.EXEC
+analyst = role == auth.ANALYST
+page = workspace.nav([pages[n] for n in auth.PAGES[role]])
+auth.authorize_page(c, token, pages.index(page))
+accounts.profile(c, token, user)
 s = settings()
-leads = [get(c, r[0]) for r in c.execute("select id from leads order by updated desc")]
+leads = [] if analyst else auth.visible(c, token)
 
 
 def table(q, *a):
@@ -37,6 +49,15 @@ def table(q, *a):
 
 
 def count(name):
+    if executive:
+        if name == "bookings":
+            return sum(d["status"] == BOOKED for d in leads)
+        if name == "reviews where resolution is not null":
+            return c.execute(
+                "select count(*) from reviews join assignments using(lead) where resolution is not null and staff=?",
+                (user["id"],),
+            ).fetchone()[0]
+        raise PermissionError("Restricted metric")
     return c.execute("select count(*) from " + name).fetchone()[0]
 
 
@@ -57,6 +78,7 @@ def flat(d):
 
 def detail(d):
     i = d["id"]
+    auth.check_lead(c, auth.require(c, token, "leads"), i)
     r = d["result"]
     ui.leadcard(d, flat(d)["Customer"])
     st.caption(f"{r['provider']} · {r['model']} · {r['prompt']}   /   {r['reason']}")
@@ -89,7 +111,9 @@ def detail(d):
         with st.form(f"reply-{i}", clear_on_submit=True):
             msg = st.text_input("Simulate customer clarification")
             if st.form_submit_button("Process reply") and msg.strip():
-                ingest(
+                auth.submit(
+                    c,
+                    token,
                     Event(
                         event_id=uuid.uuid4().hex,
                         source=d["profile"]["sources"][0],
@@ -103,12 +127,33 @@ def detail(d):
             platform = st.selectbox("Customer preference", ["Teams", "Google Meet"])
             when = st.text_input("Proposed time and zone")
             if st.form_submit_button("Record simulated booking") and when.strip():
-                operate(c, i, d["owner"], BOOKED, booking=(platform, when))
+                auth.edit(c, token, i, BOOKED, booking=(platform, when))
                 st.rerun()
     with st.form(f"assign-{i}"):
         ui.section("Assignment and resolution")
         a, b = st.columns(2)
-        owner = a.text_input("Owner", d["owner"])
+        owner = "keep"
+        if executive:
+            a.caption("Assigned to you")
+        else:
+            names = {
+                row["id"]: row["name"] + " · " + row["email"]
+                for row in table(
+                    "select id,name,email from staff where active=1 and role!=? order by name",
+                    auth.ANALYST,
+                )
+            }
+            owner = a.selectbox(
+                "Owner",
+                ["keep", None, *names],
+                format_func=lambda k: (
+                    "Keep · " + d["owner"]
+                    if k == "keep"
+                    else names[k]
+                    if k
+                    else "Unassigned"
+                ),
+            )
         status = b.selectbox(
             "Status",
             [d["status"]]
@@ -116,8 +161,10 @@ def detail(d):
         )
         note = st.text_input("Review notes · choose Closed to resolve")
         if st.form_submit_button("Save changes", type="primary"):
-            operate(c, i, owner, status, note)
+            auth.edit(c, token, i, status, note, assignee=owner)
             st.rerun()
+    if executive:
+        return
     with st.expander("Lead history", icon=":material/history:"):
         ui.timeline(
             table("select * from history where lead=? order by id desc", i),
@@ -134,16 +181,30 @@ if page != pages[0]:
             "",
             "Test a fictional enquiry from first contact to qualification.",
             "Find a lead, update ownership or continue a conversation.",
-            "Inspect the evidence behind each qualification decision.",
+            "Compare qualification signals by model and prompt."
+            if analyst
+            else "Inspect the evidence behind each qualification decision.",
             "Track leads by their current workflow stage.",
             "Review escalated enquiries and record a resolution.",
             "Trace decisions, messages and status changes in UTC.",
             "Compare prompt runs on the same synthetic enquiries.",
             "Inspect failed operations and retry eligible cases.",
             "Configure how future enquiries are qualified and routed.",
+            "Manage employee access, login history and webhook credentials.",
         ][idx],
     )
-if page == pages[0]:
+if (analyst and page != pages[7]) or (executive and page == pages[0]):
+    if page == pages[0]:
+        ui.heading(
+            "Dashboard",
+            0,
+            "My assignments" if executive else "Anonymized workspace metrics",
+        )
+    accounts.summary(c, token, pages.index(page))
+elif page == pages[10]:
+    accounts.manage(c, token, user)
+elif page == pages[0]:
+    auth.require(c, token, "export")
     activity = workspace.render(leads, flat, count, table, pages)
     with activity:
         if leads:
@@ -213,18 +274,25 @@ elif page == pages[1]:
         )
         if st.form_submit_button("Qualify lead", type="primary"):
             try:
-                st.session_state.current = ingest(
+                st.session_state.current = auth.submit(
+                    c,
+                    token,
                     Event(
                         event_id=uuid.uuid4().hex,
                         source=source,
                         message=msg,
                         **{k: v for k, v in payload.items() if v},
-                    )
+                    ),
                 )["id"]
-            except ValueError as ex:
+            except (ValueError, PermissionError) as ex:
                 st.error(str(ex))
     if st.session_state.get("current"):
-        detail(get(c, st.session_state.current))
+        match = next(
+            (d for d in auth.visible(c, token) if d["id"] == st.session_state.current),
+            None,
+        )
+        if match:
+            detail(match)
 elif page in (pages[2], pages[3], pages[5]):
     review = page == pages[5]
     analysis = page == pages[3]
@@ -263,13 +331,15 @@ elif page in (pages[2], pages[3], pages[5]):
         leads = [d for d in leads if q in json.dumps(d, ensure_ascii=False).lower()]
         if leads:
             df = pd.DataFrame(map(flat, leads))
-            csv.download_button(
-                "Export",
-                df.replace(r"^([=@+\-])", r"'\1", regex=True).to_csv(index=False),
-                "leads.csv",
-                icon=":material/download:",
-                width="stretch",
-            )
+            if not executive:
+                auth.require(c, token, "export")
+                csv.download_button(
+                    "Export",
+                    df.replace(r"^([=@+\-])", r"'\1", regex=True).to_csv(index=False),
+                    "leads.csv",
+                    icon=":material/download:",
+                    width="stretch",
+                )
             if not analysis and not review:
                 ui.section("Lead directory", f"{len(leads)} results", "blue")
                 ui.directory(df.to_dict("records"))
@@ -280,7 +350,7 @@ elif page in (pages[2], pages[3], pages[5]):
                 format_func=lambda i: f"#{i}  ·  {names[i]}",
                 key=f"select-{page}",
             )
-            detail(get(c, selected))
+            detail(next(d for d in leads if d["id"] == selected))
         else:
             ui.empty(
                 "No matching enquiries", "Try another name or clear your filters.", 2
@@ -330,7 +400,13 @@ elif page == pages[4]:
             on_click=workspace.go,
             args=(pages[2],),
         )
+elif page == pages[6] and executive:
+    ui.section("My activity")
+    for entry in auth.activity(c, token):
+        st.text(f"{entry['at'][:19]} · {entry['action']} · {entry['subject']}")
 elif page == pages[6]:
+    with st.expander("Employee activity"):
+        st.dataframe(auth.activity(c, token), hide_index=True)
     events = table("select * from history order by id desc")
     ui.stats(
         ("Log entries", len(events)),
@@ -409,7 +485,8 @@ elif page == pages[7]:
 elif page == pages[8]:
     from workflow import recover_spool
 
-    recover_spool(c)
+    if role == auth.ADMIN:
+        recover_spool(c)
     errors = table(
         "select id,lead,event,stage,reason,attempts,at,resolved from errors order by id desc"
     )
@@ -435,11 +512,13 @@ elif page == pages[8]:
             st.caption(
                 f"Lead {x['lead']} · Event {x['event']} · {x['attempts']} attempts · {x['at']}"
             )
-            if not x["resolved"] and st.button(
-                "Retry", key=x["id"], icon=":material/refresh:"
+            if (
+                role == auth.ADMIN
+                and not x["resolved"]
+                and st.button("Retry", key=x["id"], icon=":material/refresh:")
             ):
                 try:
-                    retry_error(c, x["id"])
+                    retry_error(c, x["id"], token=token)
                     st.rerun()
                 except ValueError as ex:
                     st.warning(str(ex))
@@ -488,7 +567,7 @@ else:
                 cfg = Settings(**data)
                 if cfg.hot <= cfg.warm:
                     raise ValueError("Hot must exceed Warm")
-                Path("settings.json").write_text(cfg.model_dump_json())
+                auth.save_settings(c, token, cfg)
                 st.session_state.saved = True
                 st.rerun()
             except ValueError as ex:

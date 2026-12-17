@@ -4,7 +4,7 @@ if (!(Test-Path .venv\Scripts\python.exe)) {
  uv venv --python 3.11
  if ($LASTEXITCODE) {throw 'Python environment failed'}
 }
-uv pip install -r requirements.txt
+uv pip install --link-mode copy -r requirements.txt
 if ($LASTEXITCODE) {throw 'Install failed'}
 if (!(Test-Path model.gguf)) {
  curl.exe -fL https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q5_K_M.gguf -o model.gguf

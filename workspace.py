@@ -19,6 +19,9 @@ paths = [
 ]
 
 
+paths.append(paths[1])
+
+
 def icon(i):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{paths[i]}"/></svg>'
 
@@ -46,7 +49,7 @@ def chart(fig):
     st.plotly_chart(fig, theme=None)
 
 
-def theme():
+def theme(indices=None):
     if "display_mode" not in st.session_state:
         st.session_state.display_mode = (
             "dark" if st.query_params.get("mode") == "dark" else "light"
@@ -54,33 +57,40 @@ def theme():
 
     css = Path("workspace.css").read_text(encoding="utf8")
     for i in range(len(paths)):
+        pos = list(indices).index(i) if indices and i in indices else 100 + i
         css += (
-            f"[data-testid=stSidebar] label[data-testid=stRadioOption]:has(input[value='{i}']), .symbol-{i}"
+            f"[data-testid=stSidebar] label[data-testid=stRadioOption]:has(input[value='{pos}']), .symbol-{i}"
             + '{--symbol:url("data:image/svg+xml,'
             + quote(icon(i))
             + '")}'
         )
-    for sheet in ["sections.css", "appearance.css"] + (["night.css"] if dark() else []):
+    for sheet in ["sections.css", "appearance.css", "login.css"] + (
+        ["night.css"] if dark() else []
+    ):
         css += "\n" + Path(sheet).read_text(encoding="utf8")
     st.html("<style>" + css + "</style>")
+
+
+def switch():
+    with st.container(key="appearance"):
+        for col, mode in zip(st.columns(2), ["light", "dark"]):
+            col.button(
+                mode.title(),
+                key="choose_" + mode,
+                icon=f":material/{mode}_mode:",
+                type="primary"
+                if st.session_state.display_mode == mode
+                else "secondary",
+                width="stretch",
+                on_click=set_mode,
+                args=(mode,),
+            )
 
 
 def nav(pages):
     with st.sidebar:
         st.html("""<div class="brand"><i></i>LeadPilot <small>AI</small></div>""")
-        with st.container(key="appearance"):
-            for col, mode in zip(st.columns(2), ["light", "dark"]):
-                col.button(
-                    mode.title(),
-                    key="choose_" + mode,
-                    icon=f":material/{mode}_mode:",
-                    type="primary"
-                    if st.session_state.display_mode == mode
-                    else "secondary",
-                    width="stretch",
-                    on_click=set_mode,
-                    args=(mode,),
-                )
+        switch()
         page = st.radio("Navigation", pages, key="nav", label_visibility="collapsed")
         st.html(
             '<div class="local"><i></i><div><b>Local workspace</b><br><span>Simulation · Synthetic data</span></div></div>'

@@ -9,7 +9,8 @@ Use 64-bit Windows with PowerShell, uv and curl.exe. Run from the repository roo
 ```powershell
 .\scripts\setup.ps1
 .\.venv\Scripts\python.exe -m scripts.seed_database
-.\scripts\run.ps1
+.\setup-admin.cmd
+.\run.cmd
 ```
 
 The optional seed reuses fixed event IDs. For a separate demo set `$env:CRM_DB='practice.db'` before seeding and launching. Start the services only once. Open [dashboard](http://127.0.0.1:8501) and [interactive API](http://127.0.0.1:8000/docs). The launch script runs hidden processes. For visible logs and Ctrl+C shutdown, run these in separate terminals instead.
@@ -19,11 +20,11 @@ The optional seed reuses fixed event IDs. For a separate demo set `$env:CRM_DB='
 .\.venv\Scripts\python.exe -m streamlit run dashboard.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-Open Lead simulator, choose Warm, and qualify. Reply with “Budget INR 55000 within 20 days”. Select a preferred meeting platform and type a time with zone. The saved booking is only a proposal. Use Human review to assign and close a complaint. Use Settings to change future decisions. Open Error queue after storage recovery to import spooled events.
+Sign in with the email and passphrase you chose in setup-admin.cmd. See [employee access](docs/access.md) for role permissions and first sign-in. Open Lead simulator, choose Warm, and qualify. Reply with “Budget INR 55000 within 20 days”. Select a preferred meeting platform and type a time with zone. The saved booking is only a proposal. Use Human review to assign and close a complaint. Use Settings to change future decisions. Open Error queue after storage recovery to import spooled events.
 
 ## Webhook examples
 
-POST one JSON object to `http://127.0.0.1:8000/webhook`. Use unique global event IDs. Replaying an ID returns current state. These two events share an email. No real account is needed.
+POST one JSON object to `http://127.0.0.1:8000/webhook`. Use unique global event IDs. The endpoint requires a bearer token from User management → Webhook. In Swagger, select Authorize and enter just the key. Outside Swagger, use the Authorization header with Bearer followed by a space and the key. Replays return an acknowledgement with a replay flag. Customer records stay inside the dashboard.
 
 ```json
 {"event_id":"ig001","source":"instagram","username":"fictional_shop","email":"shop@example.com","message":"We need an online store."}
@@ -39,6 +40,7 @@ Invalid bodies return 422 and conflicting matched identities return 409. The sim
 
 | Location | Responsibility |
 |---|---|
+| access.py, accounts.py and first_admin.py | Account provisioning, role policy, sessions, secure onboarding and integration keys |
 | api.py and crm.py | FastAPI, typed normalization, sqlite3 schema and exact identity keys |
 | agent.py and prompts/ | Pydantic, local llama.cpp, Ollama, Gemini, JSON repair and evidence validation |
 | workflow.py | State machine, consent, clarification, scoring, review, action limits and retry |
@@ -64,11 +66,11 @@ Settings writes local settings.json. Use **local** with model.gguf and v1 by def
 
 Run from the root. Evaluation uses fresh temporary databases and overwrites the corresponding evaluation artifacts. For the rules-only baseline run `python -m evaluation.evaluate --provider fallback --prompt v2` with the virtual environment active. Check fallback counts before interpreting any provider run.
 
-33 tests passed on Windows. The [measured report](docs/evaluation_report.md) covers 60 scenarios and 66 submissions per prompt. Both workflows scored 59/60, detected all 12 Hot leads and routed 59/60 correctly. Both had zero fallback cases. V1 gave 26.92% raw service accuracy versus V2 at 19.23%. The deterministic baseline also scored 59/60. Evidence checks dominate on this synthetic set. No incremental classification benefit is established.
+41 tests passed on Windows. The [measured report](docs/evaluation_report.md) covers 60 scenarios and 66 submissions per prompt. Both workflows scored 59/60, detected all 12 Hot leads and routed 59/60 correctly. Both had zero fallback cases. V1 gave 26.92% raw service accuracy versus V2 at 19.23%. The deterministic baseline also scored 59/60. Evidence checks dominate on this synthetic set. No incremental classification benefit is established.
 
 ## Boundaries and submission
 
-Keep services on loopback. There is no authentication, encrypted storage or automatic retention policy. Audit masks common phone and email patterns. Names, operational payloads and recovery files remain accessible locally. Pattern matching can miss negation, adversarial language or unusual budgets. SQLite serializes writes during inference. The timeout stops waiting but cannot interrupt a running native call. A full disk can also prevent spooling. These are pilot constraints.
+Keep services on loopback. Employee roles and a separate webhook key restrict application access. Database files remain unencrypted and there is no automatic retention policy. Audit masks common phone and email patterns. Names, operational payloads and recovery files remain accessible locally. Pattern matching can miss negation, adversarial language or unusual budgets. SQLite serializes writes during inference. The timeout stops waiting but cannot interrupt a running native call. A full disk can also prevent spooling. These are pilot constraints.
 
 Codex generated and tested this implementation. Read the [AI disclosure](docs/AI_USAGE.md), [prompt notes](prompts/design_notes.md), [mini PRD](docs/PRD.md), [reflection](docs/reflection.md), [recording script](docs/demo_script.md), [48 interview questions](docs/interview_preparation.md) and [compliance matrix](docs/compliance.md).
 

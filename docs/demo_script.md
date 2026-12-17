@@ -24,7 +24,7 @@ Submit Adversarial. Read the manipulation attempt aloud. “A customer cannot as
 
 ## 03:00–03:40
 
-Return to Warm and submit via Website with the same email. Show the shared ID and both sources under Lead management. Open the API docs and replay the README example twice. Show the replay flag. “A different event can add information. The exact same event cannot send twice.”
+Return to Warm and submit via Website with the same email. Show the shared ID and both sources under Lead management. Before recording, authorize the API docs with a private webhook key. Keep credentials out of the recording. In the authorized API docs replay the README example twice. Show the replay flag. “A different event can add information. The exact same event cannot send twice.”
 
 ## 03:40–04:20
 

@@ -19,7 +19,7 @@ Tests refer to tests/test_core.py unless another file is given. The evaluation e
 | Write and delivery errors | workflow.recover_spool and retry_error | test_more.test_spool, test_retry | Verified recovery with writable disk |
 | Contact limits and opt-out | workflow.send, workflow.process | test_lock, test_limits, test_more.test_no_proactive_repeat | Verified on known identifiers |
 | Manipulation and sensitive cases | agent.screen, Facts and templates | test_guard, cases 47–54 | Tested examples, language coverage limited |
-| Privacy and secrets | workflow.mask, .gitignore | test_more.test_mask, tracked file scan | Synthetic-only, no access control |
+| Privacy and secrets | workflow.mask, .gitignore | test_more.test_mask, tracked file scan | Synthetic-only, four employee roles and separate webhook key |
 | Dashboard and pipeline | dashboard.py | test_dashboard.test_pages | Ten pages rendered, not every interaction automated |
 | Labelled set and evaluation | data/synthetic_leads.json, evaluation/ | test_eval, stored metrics and charts | 60 cases and 66 events per prompt |
 | Comparison and failures | docs/evaluation_report.md | comparison.json, case 57 | Verified two local prompts |

@@ -1,15 +1,31 @@
-from fastapi import FastAPI, HTTPException
+from contextlib import closing
 
-from crm import Event
+from fastapi import FastAPI, HTTPException, Security
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
+import access
+from crm import Event, db
 from workflow import ingest
 
 app = FastAPI(title="LeadPilot AI • Simulation")
+bearer = HTTPBearer(auto_error=False)
 
 
 @app.post("/webhook")
-def webhook(event: Event):
+def webhook(
+    event: Event, credentials: HTTPAuthorizationCredentials | None = Security(bearer)
+):
+    with closing(db()) as c:
+        access.init(c)
+        if not credentials or not access.valid_key(c, credentials.credentials):
+            raise HTTPException(
+                401,
+                "Valid webhook key required",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
     try:
-        return ingest(event)
+        result = ingest(event)
+        return {"accepted": True, "replay": bool(result.get("replay"))}
     except ValueError as e:
         raise HTTPException(409, str(e))
 

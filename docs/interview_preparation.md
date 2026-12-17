@@ -43,7 +43,7 @@
 41. **What is the true cost?** Local API fees are zero. Hardware, power and review effort remain unmeasured.
 42. **What privacy risk remains?** The CRM and spool contain raw synthetic payloads. Masks cannot reliably remove all personal data.
 43. **How would you scale?** Reserve event keys, use isolated workers, version records and dispatch through an outbox.
-44. **What needs changing before deployment?** Authenticate webhooks and operators, secure storage, define retention and recheck consent before delivery.
+44. **What needs changing before deployment?** Add managed identity, MFA and TLS, secure storage, define retention and recheck consent before delivery.
 45. **How do you measure product value?** Track time to first action, Hot capture and acceptance of handovers.
 46. **What did Codex do?** It generated code, synthetic labels, tests and documentation and executed verification. The candidate must independently review the design.
 47. **Did the model improve classification?** The fallback tied both prompt runs. A broader independent benchmark is needed to demonstrate lift.
