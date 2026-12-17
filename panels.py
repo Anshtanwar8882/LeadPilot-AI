@@ -124,7 +124,7 @@ def directory(records):
         + "</tr></thead><tbody>"
     )
     for r in records:
-        html += f"""<tr><td><b>#{r["ID"]} · {safe(r["Customer"])}</b></td><td>{safe(r["Source"].title())}</td><td>{badge(r["Class"], r["Class"])}</td><td>{r["Score"]}</td><td>{safe(r["Status"])}</td><td>{safe(r["Updated"].replace("T", " "))}</td><td>{safe(r["Owner"])}</td></tr>"""
+        html += f"""<tr><td><b>#{r["ID"]} · {safe(r["Customer"])}</b><div class="hint">{safe(r.get("Company",""))}</div></td><td>{safe(r["Source"].title())}</td><td>{badge(r["Class"], r["Class"])}</td><td>{r["Score"]}</td><td>{safe(r["Status"])}</td><td>{safe(r["Updated"].replace("T", " "))}</td><td>{safe(r["Owner"])}</td></tr>"""
     st.html(html + "</tbody></table></div>")
 
 

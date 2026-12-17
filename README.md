@@ -2,7 +2,31 @@
 
 Local agentic CRM for a small technology services team. Website and Instagram-style enquiries enter one inbox. LeadPilot matches contacts, extracts project details, scores fit, simulates a next step and preserves the decision history. **Use fictional data only.** No real Meta, email, Teams or Google Calendar operations occur.
 
-## Windows quick start
+## Try the four-role demo
+
+**Windows x64** · Install [uv](https://docs.astral.sh/uv/) and Git. In PowerShell run
+
+```powershell
+git clone https://github.com/Anshtanwar8882/LeadPilot-AI.git
+cd LeadPilot-AI
+uv venv --python 3.11
+uv pip install --link-mode copy -r requirements.txt
+.\run-demo.cmd
+```
+
+**macOS or Linux** · With uv and Git installed, clone the same repo, change into it and run
+
+```bash
+uv venv --python 3.11
+uv pip install -r requirements-demo.txt
+.venv/bin/python -m scripts.demo
+```
+
+Open [the demo on localhost](http://127.0.0.1:8502). Select Admin, Sales Manager, Sales Executive or Analyst. Use **Switch role** to compare their dashboards. Look at Lead management, Human review and the Evaluation lab. The demo seeds 48 fictional leads with replies, bookings and a simulated delivery failure. It generates separate local credentials and saves changes across restarts. No external accounts or API keys are needed.
+
+**Demo only** · Anyone with access to this local demo can assume any role. Keep it on loopback. The generated credentials file and database stay under ignored `runtime/`. Never share this directory or enter real data. By default this lightweight demo uses deterministic extraction. Run the full setup below before starting the demo to include the local language model for new enquiries. The saved evaluation reports document separate real model runs.
+
+## Full local application on Windows
 
 Use 64-bit Windows with PowerShell, uv and curl.exe. Run from the repository root. Setup uses CPython 3.11 and a Windows-specific llama.cpp wheel. The first run downloads dependencies and a checksum-verified 112 MB [SmolLM2-135M-Instruct Q5_K_M](https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF) model. No paid key is required.
 
@@ -66,19 +90,10 @@ Settings writes local settings.json. Use **local** with model.gguf and v1 by def
 
 Run from the root. Evaluation uses fresh temporary databases and overwrites the corresponding evaluation artifacts. For the rules-only baseline run `python -m evaluation.evaluate --provider fallback --prompt v2` with the virtual environment active. Check fallback counts before interpreting any provider run.
 
-41 tests passed on Windows. The [measured report](docs/evaluation_report.md) covers 60 scenarios and 66 submissions per prompt. Both workflows scored 59/60, detected all 12 Hot leads and routed 59/60 correctly. Both had zero fallback cases. V1 gave 26.92% raw service accuracy versus V2 at 19.23%. The deterministic baseline also scored 59/60. Evidence checks dominate on this synthetic set. No incremental classification benefit is established.
+41 core tests passed on Windows. The [measured report](docs/evaluation_report.md) covers 60 scenarios and 66 submissions per prompt. Both workflows scored 59/60, detected all 12 Hot leads and routed 59/60 correctly. Both had zero fallback cases. V1 gave 26.92% raw service accuracy versus V2 at 19.23%. The deterministic baseline also scored 59/60. Evidence checks dominate on this synthetic set. No incremental classification benefit is established.
 
 ## Boundaries and submission
 
 Keep services on loopback. Employee roles and a separate webhook key restrict application access. Database files remain unencrypted and there is no automatic retention policy. Audit masks common phone and email patterns. Names, operational payloads and recovery files remain accessible locally. Pattern matching can miss negation, adversarial language or unusual budgets. SQLite serializes writes during inference. The timeout stops waiting but cannot interrupt a running native call. A full disk can also prevent spooling. These are pilot constraints.
 
 Codex generated and tested this implementation. Read the [AI disclosure](docs/AI_USAGE.md), [prompt notes](prompts/design_notes.md), [mini PRD](docs/PRD.md), [reflection](docs/reflection.md), [recording script](docs/demo_script.md), [48 interview questions](docs/interview_preparation.md) and [compliance matrix](docs/compliance.md).
-
-After approval, create an empty public GitHub repository named LeadPilot-AI. Suggested description: Agentic CRM for lead qualification, explainable scoring and human handover with a reproducible evaluation harness. Replace ACCOUNT below with the destination account.
-
-```powershell
-git remote add origin https://github.com/ACCOUNT/LeadPilot-AI.git
-git push -u origin HEAD:main
-```
-
-Record the walkthrough, check the public links and submit them manually. No publishing, recording or application submission is performed by the code.

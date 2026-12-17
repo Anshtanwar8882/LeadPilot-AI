@@ -1,3 +1,6 @@
+import os
+from pathlib import Path
+
 import streamlit as st
 
 import access as auth
@@ -13,41 +16,133 @@ def reset():
     st.rerun()
 
 
+DEMO_ROLES = {
+    auth.ADMIN: ("admin", "admin_panel_settings"),
+    auth.MANAGER: ("manager", "groups"),
+    auth.EXEC: ("executive", "person"),
+    auth.ANALYST: ("analyst", "analytics"),
+}
+
+
+def demo_enabled(c):
+    root = Path(__file__).resolve().parent
+    actual = Path(c.execute("pragma database_list").fetchone()[2]).resolve()
+    return (
+        os.environ.get("LEADPILOT_DEMO") == "1"
+        and root.name == "workspace"
+        and root.parent.name == "runtime"
+        and actual == root / "demo.db"
+        and (root.parent / "Demo-logins.txt").is_file()
+    )
+
+
+def quick_login(c, role):
+    if not demo_enabled(c) or role not in DEMO_ROLES:
+        return False
+    email = DEMO_ROLES[role][0] + "@example.com"
+    if not c.execute(
+        "select 1 from staff where active=1 and reset=0 and email=? and role=?",
+        (email, role),
+    ).fetchone():
+        return False
+    try:
+        records = (
+            (Path(__file__).resolve().parent.parent / "Demo-logins.txt")
+            .read_text(encoding="utf8")
+            .splitlines()
+        )
+    except (OSError, UnicodeError):
+        return False
+    for label, account, password in zip(records, records[1:], records[2:]):
+        if label == role and account == email:
+            key = auth.authenticate(c, email, password)
+            if not key:
+                return False
+            member = auth.session(c, key)
+            if not member or member["role"] != role or member["reset"]:
+                auth.logout(c, key)
+                return False
+            previous = st.session_state.get("auth_token")
+            if previous:
+                auth.logout(c, previous)
+            mode = st.session_state.display_mode
+            st.session_state.clear()
+            st.session_state.display_mode = mode
+            st.session_state.auth_token = key
+            st.rerun()
+    return False
+
+
+def role_buttons(c, current=None):
+    with st.container(key="demo_choices"):
+        for n, (role, (_, icon)) in enumerate(DEMO_ROLES.items()):
+            if current is None and n % 2 == 0:
+                cols = st.columns(2, gap="small")
+            target = st if current else cols[n % 2]
+            if target.button(
+                role,
+                icon=f":material/{icon}:",
+                width="stretch",
+                key="quick_" + role,
+                disabled=current == role,
+            ):
+                if not quick_login(c, role):
+                    st.warning(
+                        "This demo account is unavailable. Check its access or sign in manually."
+                    )
+
+
 def login(c):
     with st.container(key="entry"):
         st.html('<div class="brand"><i></i>LeadPilot <small>AI</small></div>')
         workspace.switch()
-        with st.form("login", clear_on_submit=True):
-            st.html(
-                '<div class="welcome"><h1>Welcome back</h1><div class="hint">Sign in to your sales workspace</div></div>'
-            )
-            email = st.text_input(
-                "Work email",
-                placeholder="you@company.com",
-                autocomplete="username",
-                icon=":material/mail:",
-                max_chars=160,
-            )
-            password = st.text_input(
-                "Password",
-                type="password",
-                autocomplete="current-password",
-                icon=":material/lock:",
-                max_chars=256,
-            )
-            if st.form_submit_button(
-                "Sign in",
-                type="primary",
-                width="stretch",
-                icon=":material/arrow_forward:",
-            ):
-                key = auth.authenticate(c, email, password)
-                if key:
-                    st.session_state.auth_token = key
-                    st.rerun()
-                st.error(
-                    "Unable to sign in. Check your details or try again in 15 minutes."
+        demo = demo_enabled(c)
+        if demo:
+            with st.container(border=True, key="demo_card"):
+                st.html(
+                    '<div class="welcome"><h1>Quick demo login</h1><div class="hint">Choose a role to explore the workspace</div></div>'
                 )
+                role_buttons(c)
+            manual = st.expander("Sign in with email", icon=":material/mail:")
+        else:
+            manual = st.container()
+        with manual:
+            with st.form("login", clear_on_submit=True):
+                st.html(
+                    '<div class="welcome"><h1>Welcome back</h1><div class="hint">Sign in to your sales workspace</div></div>'
+                )
+                email = st.text_input(
+                    "Work email",
+                    placeholder="you@company.com",
+                    autocomplete="username",
+                    icon=":material/mail:",
+                    max_chars=160,
+                )
+                password = st.text_input(
+                    "Password",
+                    type="password",
+                    autocomplete="current-password",
+                    icon=":material/lock:",
+                    max_chars=256,
+                )
+                if st.form_submit_button(
+                    "Sign in",
+                    type="primary",
+                    width="stretch",
+                    icon=":material/arrow_forward:",
+                ):
+                    key = auth.authenticate(c, email, password)
+                    if key:
+                        st.session_state.auth_token = key
+                        st.rerun()
+                    st.error(
+                        "Unable to sign in. Check your details or try again in 15 minutes."
+                    )
+        if demo:
+            st.html(
+                '<div class="secure">Local demo only · Changes stay in this demo workspace</div>'
+            )
+            return
         if not c.execute("select 1 from staff").fetchone():
             st.info(
                 "First setup · Run setup-admin.cmd in your LeadPilot-AI folder to create the administrator.",

@@ -87,10 +87,12 @@ def switch():
             )
 
 
-def nav(pages):
+def nav(pages, role_switch=None):
     with st.sidebar:
         st.html("""<div class="brand"><i></i>LeadPilot <small>AI</small></div>""")
         switch()
+        if role_switch:
+            role_switch()
         page = st.radio("Navigation", pages, key="nav", label_visibility="collapsed")
         st.html(
             '<div class="local"><i></i><div><b>Local workspace</b><br><span>Simulation · Synthetic data</span></div></div>'
@@ -217,7 +219,7 @@ def render(leads, flat, count, table, pages):
                 name = r["Customer"]
                 initials = escape("".join(word[0] for word in name.split()[:2]).upper())
                 tone = ["purple", "green", "orange", "blue"][r["ID"] % 4]
-                html += f"""<tr><td><span class="initial {tone}">{initials}</span><b>{escape(name)}</b></td><td>{escape(r["Source"].title())}</td><td><span class="pill {r["Class"]}">{r["Class"]}</span></td><td>{r["Score"]}</td><td>{escape(r["Status"])}</td><td>{r["Updated"].replace("T", " · ")} UTC</td><td>{escape(r["Owner"])}</td></tr>"""
+                html += f"""<tr><td><span class="initial {tone}">{initials}</span><b>{escape(name)}</b><div class="hint">{escape(r.get("Company",""))}</div></td><td>{escape(r["Source"].title())}</td><td><span class="pill {r["Class"]}">{r["Class"]}</span></td><td>{r["Score"]}</td><td>{escape(r["Status"])}</td><td>{r["Updated"].replace("T", " · ")} UTC</td><td>{escape(r["Owner"])}</td></tr>"""
             st.html(html + "</tbody></table></div>")
             st.button(
                 "Manage all leads",

@@ -12,3 +12,10 @@
 .st-key-entry [data-testid=stAlertContainer] p{font-size:13px}
 @media(max-height:750px){.st-key-entry{margin:0 auto;gap:12px}.st-key-entry [data-testid=stForm]{padding:20px 24px}}
 
+.st-key-demo_card{border:1px solid #e5e6ea;border-radius:18px;padding:26px 22px;background:#fff;box-shadow:0 14px 44px #3026200a}
+.st-key-demo_choices button{min-height:54px;justify-content:flex-start!important;padding-inline:12px}
+.st-key-demo_choices button [data-testid=stIconMaterial]{color:#f06426}
+.st-key-demo_choices button:hover{border-color:#fa7637!important}
+.st-key-demo_choices button p{font-weight:600!important;font-size:13px!important}
+.st-key-demo_card .welcome{padding-bottom:12px}
+@media(max-width:520px){.st-key-demo_choices button{min-height:42px}}

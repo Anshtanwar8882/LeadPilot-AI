@@ -37,7 +37,16 @@ token, user = accounts.gate(c)
 role = user["role"]
 executive = role == auth.EXEC
 analyst = role == auth.ANALYST
-page = workspace.nav([pages[n] for n in auth.PAGES[role]])
+
+
+def demo_switch():
+    if accounts.demo_enabled(c):
+        with st.popover("Switch role", icon=":material/swap_horiz:", width="stretch"):
+            st.caption("Demo · " + role)
+            accounts.role_buttons(c, role)
+
+
+page = workspace.nav([pages[n] for n in auth.PAGES[role]], demo_switch)
 auth.authorize_page(c, token, pages.index(page))
 accounts.profile(c, token, user)
 s = settings()
@@ -67,6 +76,7 @@ def flat(d):
     return dict(
         ID=d["id"],
         Customer=p.get("name") or p.get("username") or p.get("email", "Anonymous"),
+        Company=p.get("company") or "",
         Source=", ".join(p["sources"]),
         Class=r["label"],
         Score=r["score"],
@@ -81,6 +91,14 @@ def detail(d):
     auth.check_lead(c, auth.require(c, token, "leads"), i)
     r = d["result"]
     ui.leadcard(d, flat(d)["Customer"])
+    if d["profile"].get("company"):
+        st.text(
+            " · ".join(
+                str(d["profile"][k])
+                for k in ("company", "location", "email")
+                if d["profile"].get(k)
+            )
+        )
     st.caption(f"{r['provider']} · {r['model']} · {r['prompt']}   /   {r['reason']}")
     if page == pages[5]:
         reason = table("select reason from reviews where lead=?", i)
@@ -237,7 +255,7 @@ elif page == pages[0]:
             st.subheader("Recent activity")
             st.dataframe(
                 table(
-                    "select at,lead,stage,detail from history order by id desc limit 12"
+                    "select at,lead,stage,detail from history order by at desc,id desc limit 12"
                 ),
                 hide_index=True,
             )
@@ -407,7 +425,7 @@ elif page == pages[6] and executive:
 elif page == pages[6]:
     with st.expander("Employee activity"):
         st.dataframe(auth.activity(c, token), hide_index=True)
-    events = table("select * from history order by id desc")
+    events = table("select * from history order by at desc,id desc")
     ui.stats(
         ("Log entries", len(events)),
         ("Decisions", sum(x["stage"] == "decision" for x in events)),

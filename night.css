@@ -55,3 +55,5 @@ input,textarea{-webkit-text-fill-color:var(--ink)}
 [data-testid=stMain]:has(.st-key-entry){background:radial-gradient(ellipse at 50% -20%,#39251c,transparent 58%),var(--base)!important}
 .st-key-entry [data-testid=stForm]{background:var(--panel)}
 .secure{color:var(--muted)}
+.st-key-demo_card{background:var(--panel);border-color:var(--line)}
+.st-key-demo_choices button [data-testid=stIconMaterial]{color:var(--accent)}
