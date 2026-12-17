@@ -159,7 +159,7 @@ if page == pages[0]:
                     color="Channel",
                     color_discrete_sequence=["#f45916", "#ffb188"],
                 )
-                workspace.chart(fig)
+                workspace.chart(fig.update_xaxes(title=None, tickformat="%d %b %Y"))
             with b.container(border=True):
                 st.subheader("Lead sources")
                 workspace.chart(
