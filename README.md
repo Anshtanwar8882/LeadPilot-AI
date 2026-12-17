@@ -90,7 +90,7 @@ Settings writes local settings.json. Use **local** with model.gguf and v1 by def
 
 Run from the root. Evaluation uses fresh temporary databases and overwrites the corresponding evaluation artifacts. For the rules-only baseline run `python -m evaluation.evaluate --provider fallback --prompt v2` with the virtual environment active. Check fallback counts before interpreting any provider run.
 
-41 core tests passed on Windows. The [measured report](docs/evaluation_report.md) covers 60 scenarios and 66 submissions per prompt. Both workflows scored 59/60, detected all 12 Hot leads and routed 59/60 correctly. Both had zero fallback cases. V1 gave 26.92% raw service accuracy versus V2 at 19.23%. The deterministic baseline also scored 59/60. Evidence checks dominate on this synthetic set. No incremental classification benefit is established.
+42 tests passed, including four-role demo switching, on Windows. The [measured report](docs/evaluation_report.md) covers 60 scenarios and 66 submissions per prompt. Both workflows scored 59/60, detected all 12 Hot leads and routed 59/60 correctly. Both had zero fallback cases. V1 gave 26.92% raw service accuracy versus V2 at 19.23%. The deterministic baseline also scored 59/60. Evidence checks dominate on this synthetic set. No incremental classification benefit is established.
 
 ## Boundaries and submission
 
